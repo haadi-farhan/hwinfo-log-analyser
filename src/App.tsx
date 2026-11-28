@@ -13,6 +13,7 @@ import {
   Plus
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
+import { Analytics } from "@vercel/analytics/react";
 import { ParsedLog, MetricHeader } from "./types";
 import { getTopSuggestions, calculateStats } from "./utils/parser";
 import UploadZone from "./components/UploadZone";
@@ -196,6 +197,7 @@ export default function App() {
           <span>Data Processed Offline</span>
         </div>
       </footer>
+      <Analytics />
     </div>
   );
 }
