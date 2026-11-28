@@ -4,11 +4,228 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>HWiNFO Log Analyser</title>
+    <meta name="theme-color" content="#020617" />
+
+    <!-- Primary SEO -->
+    <title>HWiNFO Log Analyser – Free Online HWiNFO CSV Log Viewer</title>
+    <meta
+      name="description"
+      content="Free HWiNFO log analyser (analyzer): upload your HWiNFO CSV log to graph temperatures, power draw and clock speeds, and spot throttling. Private, 100% in-browser."
+    />
+    <meta name="author" content="Haadi Farhan" />
+    <link rel="canonical" href="https://hwinfo-log-analyser.vercel.app/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="HWiNFO Log Analyser" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:title" content="HWiNFO Log Analyser – Free Online HWiNFO CSV Log Viewer" />
+    <meta
+      property="og:description"
+      content="Upload a HWiNFO log and explore temperatures, power, clocks and throttling on clean interactive graphs. Free, private, runs in your browser."
+    />
+    <meta property="og:url" content="https://hwinfo-log-analyser.vercel.app/" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary" />
+
+    <!-- Search Console verification -->
     <meta name="google-site-verification" content="rn1wX6gzXbFnVXglDrHasCPh-x7R0xwcDq6p3zk8pxk" />
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://hwinfo-log-analyser.vercel.app/#website",
+            "url": "https://hwinfo-log-analyser.vercel.app/",
+            "name": "HWiNFO Log Analyser",
+            "alternateName": "HWiNFO Log Analyzer",
+            "inLanguage": "en",
+            "publisher": { "@id": "https://github.com/haadi-farhan#person" }
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://hwinfo-log-analyser.vercel.app/#app",
+            "name": "HWiNFO Log Analyser",
+            "alternateName": "HWiNFO Log Analyzer",
+            "url": "https://hwinfo-log-analyser.vercel.app/",
+            "description": "Free browser-based HWiNFO log analyser. Upload a HWiNFO .csv or .txt sensor log to explore temperatures, power draw and clock speeds on interactive graphs, view time snapshots, and highlight throttling. All processing happens locally in your browser.",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Any (web browser)",
+            "browserRequirements": "Requires JavaScript",
+            "softwareVersion": "1.0.1",
+            "featureList": [
+              "Searchable, categorised sensor selection",
+              "Interactive, responsive graphs",
+              "Click-to-snapshot of all metrics at any moment in time",
+              "Show or hide system limits and highlight throttling regions",
+              "Minimum, maximum and average summary tabs",
+              "100% client-side processing; log files are never uploaded"
+            ],
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "license": "https://opensource.org/licenses/MIT",
+            "isAccessibleForFree": true,
+            "author": { "@id": "https://github.com/haadi-farhan#person" },
+            "sameAs": "https://github.com/haadi-farhan/hwinfo-log-analyser"
+          },
+          {
+            "@type": "Person",
+            "@id": "https://github.com/haadi-farhan#person",
+            "name": "Haadi Farhan",
+            "alternateName": "haadi-farhan",
+            "url": "https://github.com/haadi-farhan",
+            "sameAs": ["https://github.com/haadi-farhan"],
+            "owns": { "@id": "https://hwinfo-log-analyser.vercel.app/#app" }
+          }
+        ]
+      }
+    </script>
+
+    <!-- Styles for the crawlable content block only (does not touch the React app) -->
+    <style>
+      html, body { background: #020617; }
+      #seo-wrap {
+        background: #020617;
+        padding: 0 1.25rem 1rem;
+        box-sizing: border-box;
+        text-align: center;
+        position: relative;
+      }
+      #seo-details { max-width: 820px; margin: 0 auto; }
+      #seo-details > summary {
+        display: inline-flex;
+        align-items: center;
+        gap: .5rem;
+        padding: .6rem 1.1rem;
+        cursor: pointer;
+        list-style: none;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+        color: #b4c0d4;
+        background: #0a1023;
+        border: 1px solid #172036;
+        border-radius: 12px;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, .4);
+        transition: background .15s, border-color .15s, color .15s;
+        user-select: none;
+      }
+      #seo-details > summary::-webkit-details-marker { display: none; }
+      #seo-details > summary::before { content: "+"; font-size: 17px; line-height: 1; color: #94a3b8; }
+      #seo-details[open] > summary::before { content: "\2212"; }
+      #seo-details > summary:hover { background: #0e162d; border-color: #263552; color: #e2e8f0; }
+      #seo-details > summary:hover::before { color: #22d3ee; }
+      #seo-details[open] > summary { margin-bottom: 1.5rem; }
+      #seo-details > summary:focus-visible { outline: 2px solid #22d3ee; outline-offset: 2px; }
+      #seo-content {
+        max-width: 820px;
+        margin: 0 auto;
+        padding-bottom: 1.5rem;
+        text-align: left;
+        color: #94a3b8;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        font-size: 14.5px;
+        line-height: 1.7;
+      }
+      #seo-content h2 { font-size: 22px; margin: 0 0 .75rem; color: #e2e8f0; line-height: 1.3; }
+      #seo-content h3 { font-size: 16px; margin: 1.75rem 0 .5rem; color: #e2e8f0; }
+      #seo-content h4 { font-size: 14.5px; margin: 1.1rem 0 .2rem; color: #cbd5e1; }
+      #seo-content p { margin: 0 0 .75rem; }
+      #seo-content ul, #seo-content ol { margin: 0 0 .75rem; padding-left: 1.25rem; }
+      #seo-content ul { list-style: disc outside; }
+      #seo-content ol { list-style: decimal outside; }
+      #seo-content li { margin-bottom: .35rem; }
+      #seo-content strong { color: #cbd5e1; font-weight: 600; }
+      #seo-content a { color: #22d3ee; }
+      #seo-content code { background: #0f172a; padding: 1px 6px; border-radius: 4px; color: #cbd5e1; }
+      #seo-content .fine { font-size: 12px; opacity: .75; margin-top: 1.75rem; }
+    </style>
   </head>
+
   <body>
     <div id="root"></div>
+
+    <!-- Crawlable content OUTSIDE React's root, so it is never overwritten by the app -->
+    <div id="seo-wrap">
+      <details id="seo-details">
+        <summary>HWiNFO Log Analyser guide: features, how to analyse a HWiNFO log, FAQ</summary>
+      <section id="seo-content">
+        <article>
+          <h2>HWiNFO Log Analyser – free online HWiNFO CSV log viewer</h2>
+          <p>
+            HWiNFO Log Analyser (also spelled <strong>HWiNFO Log Analyzer</strong>) is a free, modern web app for
+            exploring, visualising and analysing the sensor logs generated by HWiNFO. Upload your HWiNFO log (.csv or
+            .txt) and graph temperatures, power draw, clock speeds and more over time to diagnose thermal
+            throttling, instability and performance problems. It is designed as a clean, minimal alternative to
+            older, cluttered HWiNFO log viewers.
+          </p>
+          <p>
+            Everything runs locally in your browser. Your HWiNFO log is never sent to a server, and no account,
+            install or API key is required.
+          </p>
+
+          <h3>Features of this HWiNFO log analyzer</h3>
+          <ul>
+            <li><strong>Intuitive metric selection:</strong> search through hundreds of HWiNFO sensors and browse them in categorised menus.</li>
+            <li><strong>Interactive data visualisation:</strong> view your HWiNFO log data on clean, responsive graphs.</li>
+            <li><strong>Time snapshots:</strong> click anywhere on a graph to see an organised snapshot of all system metrics at that exact moment.</li>
+            <li><strong>Limits and throttling highlights:</strong> show or hide system limits and highlight the regions where CPU or GPU performance throttling occurred.</li>
+            <li><strong>Metric summary tabs:</strong> quick minimum, maximum and average values beneath each graph.</li>
+            <li><strong>100% client-side processing:</strong> parsing and graphing happen in your browser, so your data stays private.</li>
+          </ul>
+
+          <h3>How to create and analyse a HWiNFO log file</h3>
+          <ol>
+            <li>Open HWiNFO and go to the Sensors screen.</li>
+            <li>Click the green &ldquo;+&rdquo; icon with the spreadsheet (or the &ldquo;Logging Start&rdquo; button) at the bottom of the Sensors window and choose where to save the log file.</li>
+            <li>Run your game, benchmark or stress test, then stop logging.</li>
+            <li>Drag and drop the log file into this HWiNFO log analyser, or browse for it on your computer.</li>
+            <li>Search for the sensors you want to graph, such as CPU temperature, GPU clock speed or power draw.</li>
+            <li>Click the graph to inspect a snapshot of all metrics, and switch on limits and throttling highlights to find performance issues.</li>
+          </ol>
+
+          <h3>What you can use it for</h3>
+          <ul>
+            <li>Checking CPU and GPU temperatures during gaming, rendering or stress tests.</li>
+            <li>Finding thermal throttling and power-limit throttling in a HWiNFO sensor log.</li>
+            <li>Comparing clock speeds and power draw over time after overclocking or undervolting.</li>
+            <li>Troubleshooting crashes, stutters and instability with real logged data.</li>
+            <li>Reading and graphing HWiNFO64 .csv logs without a spreadsheet.</li>
+          </ul>
+
+          <h3>Frequently asked questions</h3>
+          <h4>Is this HWiNFO log analyser free?</h4>
+          <p>Yes. It is free, requires no sign-up, and the source code is open under the MIT License.</p>
+          <h4>Is my HWiNFO log uploaded to a server?</h4>
+          <p>No. All parsing and visualisation happens locally in your browser, so your log files never leave your device.</p>
+          <h4>What file types can I open?</h4>
+          <p>Comma-separated log files created by HWiNFO, with a .csv or .txt extension.</p>
+          <h4>How do I check for CPU or GPU throttling in a HWiNFO log?</h4>
+          <p>Select your temperature, clock and power sensors, then turn on the limits and throttling highlights. Regions where performance was throttled are highlighted on the graph.</p>
+          <h4>Does it work with all hardware?</h4>
+          <p>It has been tested with real-world logs from a system with an Intel CPU and an NVIDIA GPU. Wider hardware testing is ongoing, and bug reports and contributions are welcome on GitHub.</p>
+          <h4>Can I run it locally or offline?</h4>
+          <p>Yes. Clone the repository, install Node.js, then run <code>npm install</code> and <code>npm run dev</code>.</p>
+
+          <h3>About the project</h3>
+          <p>
+            Created by <a href="https://github.com/haadi-farhan">Haadi Farhan</a> as the final
+            capstone project for the Google AI Professional Certificate on Coursera, and built using Google AI
+            Studio. See the <a href="https://github.com/haadi-farhan/hwinfo-log-analyser">HWiNFO Log Analyser
+            source code on GitHub</a>.
+          </p>
+          <p class="fine">
+            HWiNFO is a trademark of its respective owner. HWiNFO Log Analyser is an independent project and is not
+            affiliated with or endorsed by HWiNFO.
+          </p>
+        </article>
+      </section>
+      </details>
+    </div>
+
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
